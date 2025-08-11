@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Book Crypt</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .progress-overview {
+            background: rgba(38, 38, 38, 0.95);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .progress-title {
+            color: #e0e0e0;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 8px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 10px 20px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #64b5f6;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+
+        .progress-bars {
+            margin-top: 20px;
+        }
+
+        .progress-bar-container {
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: #e0e0e0;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(30, 30, 30, 0.5);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .completed {
+            background: #4CAF50;
+        }
+
+        .reading {
+            background: #2196F3;
+        }
+
+        .want-to-read {
+            background: #FFC107;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            border: none;
+            border-radius: 12px;
+            padding: 25px;
+            background: rgba(38, 38, 38, 0.95);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            color: #e0e0e0;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+
+        .book-card h3 {
+            margin: 0 0 12px 0;
+            color: #64b5f6;
+            font-size: 1.5em;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 4px;
+            background: rgba(30, 30, 30, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .btn-download {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background: #1976d2;
+        }
+
+        .no-books {
+            text-align: center;
+            color: #e0e0e0;
+            font-size: 1.2em;
+            padding: 40px;
+            background: rgba(38, 38, 38, 0.95);
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <div class="progress-overview">
+            <h2 class="progress-title">Reading Progress</h2>
+            
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="completed-count">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="reading-count">0</div>
+                    <div class="stat-label">Currently Reading</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="want-to-read-count">0</div>
+                    <div class="stat-label">Want to Read</div>
+                </div>
+            </div>
+
+            <div class="progress-bars">
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Completed</span>
+                        <span id="completed-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill completed" id="completed-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Currently Reading</span>
+                        <span id="reading-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill reading" id="reading-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar-label">
+                        <span>Want to Read</span>
+                        <span id="want-to-read-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill want-to-read" id="want-to-read-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="books-grid" id="userBooks">
+            <!-- Books will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Load user's books
+        async function loadUserBooks() {
+            try {
+                const response = await fetch('/api/user-books');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch books');
+                }
+                const books = await response.json();
+                const booksGrid = document.querySelector('.books-grid');
+                booksGrid.innerHTML = ''; // Clear existing books
+
+                // Initialize counters
+                let completedCount = 0;
+                let readingCount = 0;
+                let wantToReadCount = 0;
+
+                books.forEach(book => {
+                    // Update counters based on status
+                    if (book.status === 'completed') completedCount++;
+                    else if (book.status === 'reading') readingCount++;
+                    else if (book.status === 'want_to_read') wantToReadCount++;
+
+                    const bookCard = document.createElement('div');
+                    bookCard.className = 'book-card';
+                    bookCard.innerHTML = `
+                        <h3>${book.title}</h3>
+                        <p><strong>Author:</strong> ${book.author}</p>
+                        <p><strong>Status:</strong> 
+                            <select onchange="updateBookStatus(${book.id}, this.value)">
+                                <option value="want_to_read" ${book.status === 'want_to_read' ? 'selected' : ''}>Want to Read</option>
+                                <option value="reading" ${book.status === 'reading' ? 'selected' : ''}>Currently Reading</option>
+                                <option value="completed" ${book.status === 'completed' ? 'selected' : ''}>Completed</option>
+                            </select>
+                        </p>
+                        <p><strong>Rating:</strong> 
+                            <select onchange="updateBookRating(${book.id}, this.value)">
+                                <option value="">Select Rating</option>
+                                <option value="1" ${book.rating === 1 ? 'selected' : ''}>1 Star</option>
+                                <option value="2" ${book.rating === 2 ? 'selected' : ''}>2 Stars</option>
+                                <option value="3" ${book.rating === 3 ? 'selected' : ''}>3 Stars</option>
+                                <option value="4" ${book.rating === 4 ? 'selected' : ''}>4 Stars</option>
+                                <option value="5" ${book.rating === 5 ? 'selected' : ''}>5 Stars</option>
+                            </select>
+                        </p>
+                        <p><strong>Review:</strong></p>
+                        <textarea 
+                            onchange="updateBookReview(${book.id}, this.value)"
+                            placeholder="Write your review here..."
+                        >${book.review || ''}</textarea>
+                        <button onclick="downloadBook(${book.id})" class="btn-download">Download</button>
+                    `;
+                    booksGrid.appendChild(bookCard);
+                });
+
+                // Update the statistics display
+                const total = books.length || 1; // Avoid division by zero
+                
+                // Update numbers
+                document.getElementById('completed-count').textContent = completedCount;
+                document.getElementById('reading-count').textContent = readingCount;
+                document.getElementById('want-to-read-count').textContent = wantToReadCount;
+
+                // Update percentages and progress bars
+                const completedPercentage = (completedCount / total) * 100;
+                const readingPercentage = (readingCount / total) * 100;
+                const wantToReadPercentage = (wantToReadCount / total) * 100;
+
+                document.getElementById('completed-percentage').textContent = `${Math.round(completedPercentage)}%`;
+                document.getElementById('reading-percentage').textContent = `${Math.round(readingPercentage)}%`;
+                document.getElementById('want-to-read-percentage').textContent = `${Math.round(wantToReadPercentage)}%`;
+
+                document.getElementById('completed-bar').style.width = `${completedPercentage}%`;
+                document.getElementById('reading-bar').style.width = `${readingPercentage}%`;
+                document.getElementById('want-to-read-bar').style.width = `${wantToReadPercentage}%`;
+
+                if (books.length === 0) {
+                    booksGrid.innerHTML = '<p class="no-books">No books in your library yet. Browse our collection and add some books!</p>';
+                }
+
+            } catch (error) {
+                console.error('Error loading books:', error);
+                alert('Error loading your books. Please try again.');
+            }
+        }
+
+        // Update book status
+        async function updateBookStatus(bookId, status) {
+            try {
+                const response = await fetch(`/api/user-books/${bookId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to update book status');
+                }
+
+                // Reload books to update statistics
+                loadUserBooks();
+            } catch (error) {
+                console.error('Error updating book status:', error);
+                alert('Error updating book status. Please try again.');
+            }
+        }
+
+        // Update book rating
+        async function updateBookRating(bookId, rating) {
+            try {
+                const response = await fetch(`/api/user-books/${bookId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ rating: parseInt(rating) })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to update book rating');
+                }
+            } catch (error) {
+                console.error('Error updating book rating:', error);
+                alert('Error updating book rating. Please try again.');
+            }
+        }
+
+        // Update book review
+        async function updateBookReview(bookId, review) {
+            try {
+                const response = await fetch(`/api/user-books/${bookId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ review })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to update book review');
+                }
+            } catch (error) {
+                console.error('Error updating book review:', error);
+                alert('Error updating book review. Please try again.');
+            }
+        }
+
+        // Download book function
+        async function downloadBook(bookId) {
+            try {
+                window.location.href = `/api/download-book/${bookId}`;
+            } catch (error) {
+                console.error('Error downloading book:', error);
+                alert('Error downloading book. Please try again.');
+            }
+        }
+
+        // Check authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+                if (!data.authenticated) {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                console.error('Error checking auth:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Initialize when page loads
+        window.onload = () => {
+            checkAuth();
+            loadUserBooks();
+        };
+    </script>
+</body>
+</html>

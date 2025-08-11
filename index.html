@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        /* Add basic styling here */
+    </style>
+</head>
+<body>
+    <h1>Welcome to Your Dashboard</h1>
+    <div>
+        <form id="add-book-form">
+            <input type="text" id="book-title" placeholder="Book Title" required>
+            <select id="book-status">
+                <option value="Currently Reading">Currently Reading</option>
+                <option value="Completed">Completed</option>
+                <option value="Not Read">Not Read</option>
+            </select>
+            <button type="submit">Add Book</button>
+        </form>
+    </div>
+    <div id="books-list">
+        <!-- Books will be dynamically populated -->
+    </div>
+    <script>
+        // Fetch and display books, and handle form submissions
+    </script>
+</body>
+</html>

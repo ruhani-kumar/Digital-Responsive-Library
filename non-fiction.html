@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Fiction Books - Book Crypt</title>
+    <link rel="stylesheet" href="fiction.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Non-Fiction Books</h1>
+        <nav>
+            <a href="main.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="book-container">
+        <div class="book">
+            <img src="nonfic1.jpg" alt="Atomic Habits">
+            <h2>Atomic Habits</h2>
+            <h3>by James Clear</h3>
+            <p>A guide to building good habits and breaking bad ones using proven scientific methods.</p>
+            <button onclick="downloadAndAddToLibrary(201, 'Atomic-habits.pdf', 'Atomic Habits')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic2.jpg" alt="The Mountain Is You">
+            <h2>The Mountain Is You</h2>
+            <h3>by Brianna Wiest</h3>
+            <p>A book about self-sabotage and how to overcome it to reach your full potential.</p>
+            <button onclick="downloadAndAddToLibrary(202, 'the_mountain_is_you.pdf', 'The Mountain Is You')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic3.jpg" alt="The 7 Habits of Highly Effective People">
+            <h2>The 7 Habits of Highly Effective People</h2>
+            <h3>by Stephen R. Covey</h3>
+            <p>A framework for personal and professional effectiveness.</p>
+            <button onclick="downloadAndAddToLibrary(203, '7_habits.pdf', 'The 7 Habits of Highly Effective People')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic4.jpg" alt="The Art of Being Alone">
+            <h2>The Art of Being Alone</h2>
+            <h3>by Lane Moore</h3>
+            <p>Exploring the beauty of solitude and self-discovery.</p>
+            <button onclick="downloadAndAddToLibrary(204, 'The Art of Being alone.pdf', 'The Art of Being Alone')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic5.jpg" alt="The Secret">
+            <h2>The Secret</h2>
+            <h3>by Rhonda Byrne</h3>
+            <p>A book about the law of attraction and positive thinking.</p>
+            <button onclick="downloadAndAddToLibrary(205, 'Thesecret.pdf', 'The Secret')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic6.jpg" alt="The Monk Who Sold His Ferrari">
+            <h2>The Monk Who Sold His Ferrari</h2>
+            <h3>by Robin Sharma</h3>
+            <p>A fable about fulfilling your dreams and reaching your destiny.</p>
+            <button onclick="downloadAndAddToLibrary(206, 'The-Monk-Who-Sold-His-Ferrari.pdf', 'The Monk Who Sold His Ferrari')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic7.jpg" alt="Think and Grow Rich">
+            <h2>Think and Grow Rich</h2>
+            <h3>by Napoleon Hill</h3>
+            <p>A motivational personal development and self-help book.</p>
+            <button onclick="downloadAndAddToLibrary(207, '_OceanofPDF.com_THINK_AND_GROW_RICH_-_Napoleon_Hill.pdf', 'Think and Grow Rich')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic8.jpg" alt="Think Like a Monk">
+            <h2>Think Like a Monk</h2>
+            <h3>by Jay Shetty</h3>
+            <p>Transform your mindset and find peace and purpose.</p>
+            <button onclick="downloadAndAddToLibrary(208, '_OceanofPDF.com_Think_Like_a_Monk_-_Jay_Shetty.pdf', 'Think Like a Monk')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic9.jpg" alt="A Brief History of Time">
+            <h2>A Brief History of Time</h2>
+            <h3>by Stephen Hawking</h3>
+            <p>An overview of cosmology from the Big Bang to black holes.</p>
+            <button onclick="downloadAndAddToLibrary(209, '_OceanofPDF.com_A_Brief_History_of_Time_-_Stephen_Hawking.pdf', 'A Brief History of Time')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic10.jpg" alt="Letters from a Father to His Daughter">
+            <h2>Letters from a Father to His Daughter</h2>
+            <h3>by Jawaharlal Nehru</h3>
+            <p>A collection of letters written to his daughter about various topics.</p>
+        </div>
+        <div class="book">
+            <img src="nonfic11.jpg" alt="The Psychology of Money">
+            <h2>The Psychology of Money</h2>
+            <h3>by Morgan Housel</h3>
+            <p>Timeless lessons on wealth, greed, and happiness.</p>
+            <button onclick="downloadAndAddToLibrary(211, '_OceanofPDF.com_The_psychology_of_money_-_Morgan_housel.pdf', 'The Psychology of Money')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="nonfic12.jpg" alt="Rich Dad Poor Dad">
+            <h2>Rich Dad Poor Dad</h2>
+            <h3>by Robert Kiyosaki</h3>
+            <p>A guide to financial independence and wealth building.</p>
+            <button onclick="downloadAndAddToLibrary(212, '_OceanofPDF.com_Rich_Dad_Poor_Dad_-_Robert_T_Kiyosaki.pdf', 'Rich Dad Poor Dad')" class="download-btn">Download & Add to Library</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Digital Library</p>
+    </footer>
+
+    <script>
+        // Function to download book and add to library
+        async function downloadAndAddToLibrary(bookId, pdfPath, title) {
+            try {
+                // First add to library
+                const addResponse = await fetch(`/api/add-to-library/${bookId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!addResponse.ok) {
+                    throw new Error('Failed to add book to library');
+                }
+
+                // Then trigger download
+                window.location.href = `/api/download-book/${bookId}`;
+                
+                alert(`${title} has been added to your library and will begin downloading.`);
+            } catch (error) {
+                console.error('Error:', error);
+                if (error.message.includes('Failed to add book')) {
+                    alert('Please log in to add books to your library.');
+                    window.location.href = '/login.html';
+                } else {
+                    alert('An error occurred. Please try again.');
+                }
+            }
+        }
+
+        // Check if user is authenticated
+        async function checkAuth() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+                if (!data.authenticated) {
+                    // Add login button if not authenticated
+                    document.querySelectorAll('.download-btn').forEach(btn => {
+                        btn.textContent = 'Login to Download';
+                        btn.onclick = () => window.location.href = '/login.html';
+                    });
+                }
+            } catch (error) {
+                console.error('Error checking auth:', error);
+            }
+        }
+
+        // Check auth when page loads
+        window.onload = checkAuth;
+    </script>
+</body>
+</html>

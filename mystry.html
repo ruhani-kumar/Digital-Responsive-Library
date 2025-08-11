@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Books - Book Crypt</title>
+    <link rel="stylesheet" href="fiction.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #333;
+            color: #fff;
+        }
+        header {
+            background-color: #444;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            color: #fff;
+        }
+        nav {
+            background-color: #555;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 10px;
+        }
+        .book-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .book {
+            background-color: #444;
+            margin: 20px;
+            padding: 20px;
+            width: 200px;
+        }
+        .book img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .book h2 {
+            color: #fff;
+        }
+        .book h3 {
+            color: #ccc;
+        }
+        .book p {
+            color: #ccc;
+        }
+        .book button {
+            background-color: #555;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .book button:hover {
+            background-color: #666;
+        }
+        .download-btn {
+            background-color: #555;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mystery Book Collection</h1>
+        <nav>
+            <a href="main.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+    <div class="book-container">
+        <div class="book">
+            <img src="mfic1.jpg" alt="The Silent Patient">
+            <h2>The Silent Patient</h2>
+            <h3>by Alex Michaelides</h3>
+            <p>A psychological thriller about a woman's act of violence against her husband.</p>
+            <button onclick="downloadAndAddToLibrary(401, 'silent patient.pdf', 'The Silent Patient')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic2.jpg" alt="Rebecca">
+            <h2>Rebecca</h2>
+            <h3>by Daphne du Maurier</h3>
+            <p>A gothic mystery about a young woman living in the shadow of her husband's first wife.</p>
+            <button onclick="downloadAndAddToLibrary(402, 'Rebecca.pdf', 'Rebecca')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic3.jpg" alt="The Woman In the Window">
+            <h2>The Woman In the Window</h2>
+            <h3>by A.J. Finn</h3>
+            <p>An agoraphobic woman witnesses a crime while spying on her neighbors.</p>
+            <button onclick="downloadAndAddToLibrary(403, 'window.pdf', 'The Woman In the Window')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic4.jpg" alt="The Woman In White">
+            <h2>The Woman In White</h2>
+            <h3>by Wilkie Collins</h3>
+            <p>A mysterious woman in white holds the key to a sinister conspiracy.</p>
+            <button onclick="downloadAndAddToLibrary(404, 'white.pdf', 'The Woman In White')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic5.jpg" alt="Sherlock Holmes">
+            <h2>Sherlock Holmes</h2>
+            <h3>by Arthur Conan Doyle</h3>
+            <p>The world's greatest detective solves his most baffling cases.</p>
+            <button onclick="downloadAndAddToLibrary(405, 'sherlock.pdf', 'Sherlock Holmes')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic6.jpg" alt="My Cousin Rachel">
+            <h2>My Cousin Rachel</h2>
+            <h3>by Daphne du Maurier</h3>
+            <p>A dark tale of love, suspicion, and possible murder.</p>
+            <button onclick="downloadAndAddToLibrary(406, 'Rachel.pdf', 'My Cousin Rachel')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic7.jpg" alt="Behind Her Eyes">
+            <h2>Behind Her Eyes</h2>
+            <h3>by Sarah Pinborough</h3>
+            <p>A twisted love triangle with a shocking supernatural twist.</p>
+            <button onclick="downloadAndAddToLibrary(407, 'behind her eyes.pdf', 'Behind Her Eyes')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic8.jpg" alt="Rock Paper Scissors">
+            <h2>Rock Paper Scissors</h2>
+            <h3>by Alice Feeney</h3>
+            <p>A marriage filled with secrets unravels during a weekend getaway.</p>
+            <button onclick="downloadAndAddToLibrary(408, 'rock paper.pdf', 'Rock Paper Scissors')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic9.jpg" alt="Gone Girl">
+            <h2>Gone Girl</h2>
+            <h3>by Gillian Flynn</h3>
+            <p>A wife's disappearance becomes a media sensation and reveals dark secrets.</p>
+            <button onclick="downloadAndAddToLibrary(409, 'gone girl.pdf', 'Gone Girl')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic10.jpg" alt="The Girl on the Train">
+            <h2>The Girl on the Train</h2>
+            <h3>by Paula Hawkins</h3>
+            <p>A woman becomes entangled in a missing person investigation.</p>
+            <button onclick="downloadAndAddToLibrary(410, 'gorl on the train.pdf', 'The Girl on the Train')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic11.jpg" alt="The Guest List">
+            <h2>The Guest List</h2>
+            <h3>by Lucy Foley</h3>
+            <p>A wedding celebration turns deadly on a remote island.</p>
+            <button onclick="downloadAndAddToLibrary(411, 'guest list.pdf', 'The Guest List')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="mfic12.jpg" alt="Crime and Punishment">
+            <h2>Crime and Punishment</h2>
+            <h3>by Fyodor Dostoevsky</h3>
+            <p>A psychological thriller about guilt and redemption.</p>
+            <button onclick="downloadAndAddToLibrary(412, 'crime and punishment.pdf', 'Crime and Punishment')" class="download-btn">Download & Add to Library</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Digital Library</p>
+    </footer>
+    <script>
+        function downloadAndAddToLibrary(bookId, pdfPath, title) {
+            // First add to library
+            fetch('/api/add-to-library/' + bookId, {
+                method: 'POST',
+                credentials: 'include'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Added to library:', data);
+                // Then initiate download
+                window.location.href = '/api/download-book/' + bookId;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to add book to library');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOK CRYPT</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="dashboard.html">My Library</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+        
+        <div class="header-image"></div>
+        <h1 class="welcome">The Book Crypt</h1>
+    </header>
+    <main>
+        <section class="genres">
+            <div class="genre" onclick="window.location.href='fiction.html'">
+                <a href="fiction.html"><img src="fic1.jpg" alt="Fiction" class="genre-image">
+                <h2>Fiction</h2>
+                </a>
+            </div>
+            <div class="genre" onclick="window.location.href='non-fiction.html'">
+                <a href="non-fiction.html"><img src="nonfic1.jpg" alt="Non-Fiction" class="genre-image">
+                <h2>Non-Fiction</h2>
+            </a>
+            </div>
+            <div class="genre" onclick="window.location.href='scifi.html'">
+                <a href="scifi.html"><img src="sfic1.jpg" alt="Science Fiction" class="genre-image">
+                <h2>Science Fiction</h2>
+            </a>
+            </div>
+            <div class="genre" onclick="window.location.href='mystry.html'">
+                <a href="mystry.html"><img src="mfic1.jpg" alt="Mystery" class="genre-image">
+                <h2>Mystery</h2>
+            </a>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Check authentication when page loads
+        async function checkAuth() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+                if (!data.authenticated) {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                console.error('Error checking auth:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await fetch('/logout', { method: 'POST' });
+                window.location.href = '/login.html';
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        });
+
+        // Check auth when page loads
+        window.onload = checkAuth;
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

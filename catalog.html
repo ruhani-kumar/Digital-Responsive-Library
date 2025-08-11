@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalog - Book Crypt</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .catalog-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .book-card {
+            background: rgba(38, 38, 38, 0.95);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .book-info {
+            color: #e0e0e0;
+        }
+
+        .book-info h3 {
+            margin: 0 0 10px 0;
+            color: #64b5f6;
+            font-size: 1.5em;
+        }
+
+        .book-info p {
+            margin: 5px 0;
+        }
+
+        .price {
+            font-size: 1.2em;
+            color: #4caf50;
+            margin: 10px 0;
+        }
+
+        .purchase-btn {
+            width: 100%;
+            padding: 12px;
+            background: #64b5f6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s ease;
+        }
+
+        .purchase-btn:hover {
+            background: #1e88e5;
+        }
+
+        .owned {
+            color: #4caf50;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .owned a {
+            color: #64b5f6;
+            text-decoration: none;
+        }
+
+        .owned a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="dashboard.html">My Library</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="user-credits" style="position: fixed; top: 80px; right: 20px; background: rgba(38, 38, 38, 0.95); padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); color: #e0e0e0; z-index: 1000;">
+        <p style="margin: 0 0 10px 0;">Your Credits: $<span id="credit-amount">0.00</span></p>
+        <button onclick="addCredits()" class="btn" style="background: #64b5f6; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">Add $20.00 Credits</button>
+    </div>
+
+    <div class="catalog-container">
+        <h1>Book Catalog</h1>
+        <div class="books-grid" id="booksGrid">
+            <!-- Books will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        async function loadBooks() {
+            try {
+                const response = await fetch('/api/books');
+                const books = await response.json();
+                const booksGrid = document.getElementById('booksGrid');
+                booksGrid.innerHTML = '';
+
+                const userBooksResponse = await fetch('/api/user-books');
+                const userBooks = await userBooksResponse.json();
+                const ownedBookIds = userBooks.map(book => book.id);
+
+                books.forEach(book => {
+                    const bookCard = document.createElement('div');
+                    bookCard.className = 'book-card';
+                    bookCard.innerHTML = `
+                        <img src="${book.cover_image}" alt="${book.title}" class="book-image">
+                        <div class="book-info">
+                            <h3>${book.title}</h3>
+                            <p>By ${book.author}</p>
+                            <p class="price">$${(book.price / 100).toFixed(2)}</p>
+                            ${ownedBookIds.includes(book.id) 
+                                ? `<p class="owned">You own this book! <a href="/dashboard.html">View in Library</a></p>`
+                                : `<button onclick="purchaseBook(${book.id})" class="purchase-btn">Purchase Book</button>`
+                            }
+                        </div>
+                    `;
+                    booksGrid.appendChild(bookCard);
+                });
+            } catch (error) {
+                console.error('Error loading books:', error);
+            }
+        }
+
+        async function purchaseBook(bookId) {
+            try {
+                const response = await fetch('/api/purchase-book', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ bookId })
+                });
+
+                if (!response.ok) {
+                    const data = await response.json();
+                    throw new Error(data.error || 'Failed to purchase book');
+                }
+
+                alert('Book purchased successfully! You can now find it in your library.');
+                window.location.href = '/dashboard.html';
+            } catch (error) {
+                if (error.message === 'Insufficient credits') {
+                    alert('You need more credits to purchase this book. Please add credits to continue.');
+                } else {
+                    alert(error.message || 'Failed to purchase book');
+                }
+            }
+        }
+
+        async function loadUserCredits() {
+            try {
+                const response = await fetch('/api/user-credits');
+                const data = await response.json();
+                document.getElementById('credit-amount').textContent = (data.credits / 100).toFixed(2);
+            } catch (error) {
+                console.error('Error loading credits:', error);
+            }
+        }
+
+        async function addCredits() {
+            try {
+                await fetch('/api/add-credits', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                await loadUserCredits();
+                alert('Credits added successfully!');
+            } catch (error) {
+                console.error('Error adding credits:', error);
+                alert('Failed to add credits');
+            }
+        }
+
+        // Check authentication when page loads
+        async function checkAuth() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+                if (!data.authenticated) {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                console.error('Error checking auth:', error);
+                window.location.href = '/login.html';
+            }
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            try {
+                await fetch('/logout', { method: 'POST' });
+                window.location.href = '/login.html';
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        });
+
+        // Initialize
+        window.onload = async function() {
+            await checkAuth();
+            await loadUserCredits();
+            await loadBooks();
+        };
+    </script>
+</body>
+</html>

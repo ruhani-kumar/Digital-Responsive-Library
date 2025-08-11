@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiction Books - Book Crypt</title>
+    <link rel="stylesheet" href="fiction.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Fiction Books</h1>
+        <nav>
+            <a href="main.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="book-container">
+        <!-- Row 1 -->
+        <div class="book">
+            <img src="fic1.jpg" alt="Jane Eyre">
+            <h2>Jane Eyre</h2>
+            <h3>by Charlotte Brontë</h3>
+            <p>A novel about a young orphaned girl who overcomes hardships to find love and independence.</p>
+            <button onclick="downloadAndAddToLibrary(101, 'jane_eyre.pdf', 'Jane Eyre')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic2.jpg" alt="Pride and Prejudice">
+            <h2>Pride and Prejudice</h2>
+            <h3>by Jane Austen</h3>
+            <p>A romantic novel that critiques the British landed gentry at the end of the 18th century.</p>
+            <button onclick="downloadAndAddToLibrary(102, 'pride-and-prejudice.pfd.pdf', 'Pride and Prejudice')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic3.jpg" alt="The Kite Runner">
+            <h2>The Kite Runner</h2>
+            <h3>by Khaled Hosseini</h3>
+            <p>A story of friendship and redemption set against the backdrop of a changing Afghanistan.</p>
+            <button onclick="downloadAndAddToLibrary(103, 'the_kite_runner.pdf', 'The Kite Runner')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic4.jpg" alt="The Book Thief">
+            <h2>The Book Thief</h2>
+            <h3>by Markus Zusak</h3>
+            <p>A tale narrated by Death about a young girl who finds solace in stealing books during WWII.</p>
+            <button onclick="downloadAndAddToLibrary(104, 'the_book_thief.pdf', 'The Book Thief')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic5.jpg" alt="The Great Gatsby">
+            <h2>The Great Gatsby</h2>
+            <h3>by F. Scott Fitzgerald</h3>
+            <p>A critique of the American Dream through the story of Jay Gatsby and his unrequited love for Daisy Buchanan.</p>
+            <button onclick="downloadAndAddToLibrary(105, 'the_great_gatsby.pdf', 'The Great Gatsby')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic6.jpg" alt="The Hate U Give">
+            <h2>The Hate U Give</h2>
+            <h3>by Angie Thomas</h3>
+            <p>A powerful story about a young girl who witnesses police violence and struggles with her identity.</p>
+            <button onclick="downloadAndAddToLibrary(106, 'The hate U give', 'The Hate U Give')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic7.jpg" alt="Beneath a Scarlet Sky">
+            <h2>Beneath a Scarlet Sky</h2>
+            <h3>by Mark Sullivan</h3>
+            <p>A historical novel based on the true story of a young man who becomes a spy for the Allies in WWII.</p>
+            <button onclick="downloadAndAddToLibrary(107, '_OceanofPDF.com_Beneath_a_Scarlet_Sky_-_Mark_Sullivan', 'Beneath a Scarlet Sky')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic8.jpg" alt="To Kill a Mockingbird">
+            <h2>To Kill a Mockingbird</h2>
+            <h3>by Harper Lee</h3>
+            <p>A novel about the serious issues of rape and racial inequality narrated by a young girl in the South.</p>
+            <button onclick="downloadAndAddToLibrary(108, '_OceanofPDF.com_To_Kill_a_Mockingbird_-_Harper_Lee', 'To Kill a Mockingbird')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic9.jpg" alt="All the Light We Cannot See">
+            <h2>All the Light We Cannot See</h2>
+            <h3>by Anthony Doerr</h3>
+            <p>A beautifully woven tale of a blind French girl and a German soldier during WWII.</p>
+            <button onclick="downloadAndAddToLibrary(109, '_OceanofPDF.com_All_the_Light_We_Cannot_See_-_Anthony_Doerr', 'All the Light We Cannot See')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fiction/fic10.jpg" alt="A Man Called Ove">
+            <h2>A Man Called Ove</h2>
+            <h3>by Fredrik Backman</h3>
+            <p>A heartwarming story about a grumpy yet lovable man whose life changes when new neighbors move in.</p>
+            <button onclick="downloadAndAddToLibrary(110, '_OceanofPDF.com_A_Man_Called_Ove_-_Fredrik_Backman', 'A Man Called Ove')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic11.jpg" alt="The Nightingale">
+            <h2>The Nightingale</h2>
+            <h3>by Kristin Hannah</h3>
+            <p>A tale of two sisters in France during WWII and their struggle for survival and resistance.</p>
+            <button onclick="downloadAndAddToLibrary(111, '_OceanofPDF.com_The_Nightingale_-_Kristin_Hannah', 'The Nightingale')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="fic12.jpg" alt="The Goldfinch">
+            <h2>The Goldfinch</h2>
+            <h3>by Donna Tartt</h3>
+            <p>A coming-of-age story about a boy who survives a terrorist attack and steals a famous painting.</p>
+            <button onclick="downloadAndAddToLibrary(112, '_OceanofPDF.com_The_Goldfinch_-_Donna_Tartt', 'The Goldfinch')" class="download-btn">Download & Add to Library</button>
+        </div>
+    </div>
+
+    <script>
+        // Function to download book and add to library
+        async function downloadAndAddToLibrary(bookId, pdfPath, title) {
+            try {
+                // First add to library
+                const addResponse = await fetch('/api/add-to-library', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ bookId })
+                });
+
+                if (!addResponse.ok) {
+                    const data = await addResponse.json();
+                    if (data.error === 'Book already in library') {
+                        alert('This book is already in your library!');
+                    } else {
+                        throw new Error(data.error || 'Failed to add book to library');
+                    }
+                }
+
+                // Then download the book
+                window.location.href = `/api/download-book/${bookId}`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error adding book to library: ' + error.message);
+            }
+        }
+
+        // Check if user is authenticated
+        async function checkAuth() {
+            try {
+                const response = await fetch('/check-auth');
+                const data = await response.json();
+                if (!data.authenticated) {
+                    // Add login button if not authenticated
+                    document.querySelectorAll('.download-btn').forEach(btn => {
+                        btn.textContent = 'Login to Download';
+                        btn.onclick = () => window.location.href = '/login.html';
+                    });
+                }
+            } catch (error) {
+                console.error('Error checking auth:', error);
+            }
+        }
+
+        // Check auth when page loads
+        window.onload = checkAuth;
+    </script>
+
+    <footer>
+        <p>&copy; 2024 Digital Library</p>
+    </footer>
+</body>
+</html>

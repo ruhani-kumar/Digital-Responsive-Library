@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Book Thief</title> 
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, rgba(58, 2, 2, 0.9), rgba(255, 99, 71, 0.8));
+            color: white;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .heading {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-decoration: underline;
+            font-style: italic;
+        }
+
+        .book {
+            width: 250px; /* Reduced image size */
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 300px; /* Increased margin-top to push the image further down */
+        }
+
+        .info {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 600px; /* Widened info section */
+            font-size: 1.2rem;
+            text-align: left;
+            margin-bottom:0px;
+        }
+
+        .info pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .plot {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            margin-top: 150px;
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 5px;
+        }
+
+        .download, .read {
+            padding: 15px 30px;
+            font-size: 1rem;
+            background-color: #ff7f50;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .download:hover, .read:hover {
+            background-color: #ff5722;
+            transform: scale(1.1);
+        }
+
+        .read {
+            background-color: #ffc107;
+        }
+
+        .read:hover {
+            background-color: #ff9800;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .heading {
+                font-size: 2.5rem;
+            }
+
+            .info {
+                width: 100%;
+                font-size: 1rem;
+            }
+
+            .plot {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="heading"><i><b>The Book Thief</b></i></h1>
+
+        <img class="book" src="fic4.jpg" alt="The Book Thief Book Cover">
+
+        <div class="info">
+            <pre>
+<b>INFO:</b>
+Author:               Markus Zusak
+Language:             English
+Genre:                Historical Fiction, Young Adult, War Fiction
+Setting:              Nazi-occupied Poland, Nazi Germany during World War II (1939–1943)
+Publisher:            Picador (Australia), Alfred A. Knopf (United States)
+Publication Date:     March 14, 2006 (United States release)
+Publication Place:    Australia (original release), United States (later release)
+Media Type:           Print (Hardcover and Paperback), Audiobook, eBook
+ISBN:                 978-0-375-84220-7 (US Hardcover)
+Dewey Decimal:        823/.92
+            </pre>
+        </div>
+
+        <div class="plot">
+            <p>Markus Zusak’s The Book Thief is a gripping story of a young boy’s journey from the Nazi-occupied Poland to the safety of America, where he must confront the horrors of the Holocaust. The novel follows the journey of a young boy named Maximilian, who is taken from his home in Poland and forced to become a slave in a German concentration camp. As the war rages on, Maximilian and his friends try to escape, but they are caught and forced to work in the concentration camps. The book explores the complex relationship between Maximilian and his family, as well as the horrors of the Holocaust and the impact it has on the lives of those who are forced to live in concentration camps.</p>
+        </div>
+
+        <div class="button-container">
+        <a href="the_book_thief.pdf">
+            <button class="download">Download</button>
+        </a>
+            <a href="fiction.html">
+                <button class="read">More like this</button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

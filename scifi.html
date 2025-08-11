@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Fiction Books - Book Crypt</title>
+    <link rel="stylesheet" href="fiction.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #333;
+            color: #fff;
+        }
+        header {
+            background-color: #444;
+        }
+        .book-container {
+            background-color: #555;
+            padding: 20px;
+        }
+        .book {
+            background-color: #666;
+            padding: 20px;
+            margin: 20px;
+        }
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        h3 {
+            color: #fff;
+        }
+        button {
+            background-color: #777;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #888;
+        }
+        .download-btn {
+            background-color: #777;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background-color: #888;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Science Fiction Books</h1>
+        <nav>
+            <a href="main.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="catalog.html">Catalog</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="book-container">
+        <div class="book">
+            <img src="sfic1.jpg" alt="Dune">
+            <h2>Dune</h2>
+            <h3>by Frank Herbert</h3>
+            <p>A science fiction masterpiece about power, politics, and destiny on a desert planet.</p>
+            <button onclick="downloadAndAddToLibrary(301, 'dune.pdf', 'Dune')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic2.jpg" alt="Ender's Game">
+            <h2>Ender's Game</h2>
+            <h3>by Orson Scott Card</h3>
+            <p>A young genius trains in space to defend Earth from alien invasion.</p>
+            <button onclick="downloadAndAddToLibrary(302, 'enders_game.pdf', 'Ender\'s Game')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic3.jpg" alt="The Martian">
+            <h2>The Martian</h2>
+            <h3>by Andy Weir</h3>
+            <p>An astronaut's fight for survival after being stranded on Mars.</p>
+            <button onclick="downloadAndAddToLibrary(303, 'martian.pdf', 'The Martian')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic4.jpg" alt="Ready Player One">
+            <h2>Ready Player One</h2>
+            <h3>by Ernest Cline</h3>
+            <p>A virtual reality quest for fortune in a dystopian future.</p>
+            <button onclick="downloadAndAddToLibrary(304, 'playerone.pdf', 'Ready Player One')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic5.jpg" alt="Fahrenheit 451">
+            <h2>Fahrenheit 451</h2>
+            <h3>by Ray Bradbury</h3>
+            <p>A dystopian novel about a future where books are banned.</p>
+            <button onclick="downloadAndAddToLibrary(305, '451.pdf', 'Fahrenheit 451')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic6.jpg" alt="1984">
+            <h2>1984</h2>
+            <h3>by George Orwell</h3>
+            <p>A classic dystopian novel about surveillance and control.</p>
+            <button onclick="downloadAndAddToLibrary(306, '1984.pdf', '1984')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic7.jpg" alt="The Hunger Games">
+            <h2>The Hunger Games</h2>
+            <h3>by Suzanne Collins</h3>
+            <p>A young woman fights for survival in a televised death match.</p>
+            <button onclick="downloadAndAddToLibrary(307, 'hunger.pdf', 'The Hunger Games')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic8.jpg" alt="Project Hail Mary">
+            <h2>Project Hail Mary</h2>
+            <h3>by Andy Weir</h3>
+            <p>An astronaut's mission to save humanity from extinction.</p>
+            <button onclick="downloadAndAddToLibrary(308, 'project.pdf', 'Project Hail Mary')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic9.jpg" alt="The Time Machine">
+            <h2>The Time Machine</h2>
+            <h3>by H.G. Wells</h3>
+            <p>A scientist's journey through time to humanity's distant future.</p>
+            <button onclick="downloadAndAddToLibrary(309, 'timemachine.pdf', 'The Time Machine')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic10.jpg" alt="Dark Matter">
+            <h2>Dark Matter</h2>
+            <h3>by Blake Crouch</h3>
+            <p>A mind-bending journey through alternate realities.</p>
+            <button onclick="downloadAndAddToLibrary(310, 'darkmatter.pdf', 'Dark Matter')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic11.jpg" alt="Jurassic Park">
+            <h2>Jurassic Park</h2>
+            <h3>by Michael Crichton</h3>
+            <p>Genetically recreated dinosaurs threaten humans in a theme park.</p>
+            <button onclick="downloadAndAddToLibrary(311, 'park.pdf', 'Jurassic Park')" class="download-btn">Download & Add to Library</button>
+        </div>
+        <div class="book">
+            <img src="sfic12.jpg" alt="Divergent">
+            <h2>Divergent</h2>
+            <h3>by Veronica Roth</h3>
+            <p>A young woman challenges a rigidly structured dystopian society.</p>
+            <button onclick="downloadAndAddToLibrary(312, 'divergent.pdf', 'Divergent')" class="download-btn">Download & Add to Library</button>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2023 Digital Library</p>
+    </footer>
+    <script>
+        function downloadAndAddToLibrary(bookId, pdfPath, title) {
+            // First add to library
+            fetch('/api/add-to-library/' + bookId, {
+                method: 'POST',
+                credentials: 'include'
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Added to library:', data);
+                // Then initiate download
+                window.location.href = '/api/download-book/' + bookId;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to add book to library');
+            });
+        }
+    </script>
+</body>
+</html>
